@@ -28,16 +28,28 @@ check it does.
 ## Create the actor
 
 Open **Actors** in the sidebar and choose **Create actor**. Creating one takes
-two steps:
+three steps:
 
 1. **Start**: pick a template for a common type of user, or **Write your own**.
    A template fills in the next step rather than creating the actor straight
    away, so you see everything before it is saved.
-2. **Details**: a **name**, an optional **description** and the
+2. **Details**: under **Person or agent**, choose **Person** or **Agent
+   user**, then a **name**, an optional **description** and the
    **instructions**. Name the actor by role ("Busy shop owner"), never as a
-   person, so results read clearly.
+   person, so results read clearly. The kind is separate from the
+   instructions: a checklist run treats the actor as an agent user only when
+   **Agent user** is selected. See **[Check your product as an agent
+   user](/tutorials/agent-users)**.
+3. **Browsing**: optional, and safe to leave as it is. **Location** is where
+   sites see the actor browsing from (currency, language, shipping and region
+   locks). **Signs in to your product** sends you to the actor's **Browser**
+   tab after create, so you log in once and later runs start signed in. The
+   step also shows the inbox address the actor will get for sign-up emails, on
+   plans with actor inboxes. The ending of that address is random, and the
+   address does not change.
 
-Everything here can be changed later on the actor's **Profile** tab.
+Everything here can be changed later on the actor's **Profile** tab, including
+the kind.
 
 ## Start with a persona, not a checklist
 
@@ -75,12 +87,12 @@ can override a trait for its own participants.
 Knowledge is the reference material an actor can pull from mid-run. Add
 entries on the actor's **Knowledge** tab, each as one of four kinds:
 
-| Kind | What it holds | Example |
-| --- | --- | --- |
-| Expertise | A skill or standard the actor applies | Accessibility auditing |
-| Process | Steps the actor follows, in order | Reporting a bug |
-| Reference | Facts to look up: an FAQ, a policy, pricing | Refund policy |
-| Account | A test account to sign in with, never a real password | Staging test account |
+| Kind      | What it holds                                         | Example                |
+| --------- | ----------------------------------------------------- | ---------------------- |
+| Expertise | A skill or standard the actor applies                 | Accessibility auditing |
+| Process   | Steps the actor follows, in order                     | Reporting a bug        |
+| Reference | Facts to look up: an FAQ, a policy, pricing           | Refund policy          |
+| Account   | A test account to sign in with, never a real password | Staging test account   |
 
 The actor is never handed everything at once. It sees the titles of its
 expertise and processes and opens the one a task needs before starting it,
@@ -122,5 +134,6 @@ instructions the way you intended, then expand from there.
 
 ## Next steps
 
+- **[Check your product as an agent user](/tutorials/agent-users)**
 - **[Write checklists that catch real regressions](/tutorials/effective-checklists)**
 - **[Run a user interview](/tutorials/running-an-interview)**

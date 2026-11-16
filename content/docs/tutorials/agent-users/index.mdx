@@ -1,0 +1,87 @@
+---
+title: "Agent users"
+icon: "actor"
+description: "Create an agent user, run a checklist as an AI agent, and read the gaps, agent files, API calls and MCP calls on the report."
+---
+
+# Check your product as an agent user
+
+A **person** uses your product in a browser, the way a customer would. An
+**agent user** is an actor that also behaves as an AI agent: it reads the
+files agents look for, calls your API and MCP servers, and reports each place
+an agent would fail. The kind is a setting on the actor. Writing agent-like
+instructions on a person does not turn those tools on.
+
+<PageFacts
+  items={[
+    { label: "Time", value: "15 minutes" },
+    { label: "You need", value: "A project and a public URL" },
+    { label: "Next", value: "Review the run" },
+  ]}
+/>
+
+## Create an agent user
+
+Open the project and choose **Agent users** under **Agentic users**. **Create
+agent user** (or **Add agent user**, once you have one) opens the actor flow
+on the **Agent User** template.
+
+You can also start from **Actors** and **Create actor**, then on **Details**
+choose **Agent user** under **Person or agent**. Name it by role, the same way
+you name a person. Change the kind later on the actor's **Profile** tab.
+
+An agent user takes an actor place like any other actor, on every plan, and
+its checklist runs are metered the same way.
+
+## Run a checklist with it
+
+Point any checklist at the agent user and start a run. On a cloud run, before
+the actor browses, Stunt Double looks up the agent-facing files on the start
+URL's site and puts what it found into the actor's context. During the run the
+actor can:
+
+- Call your API on that site, with **GET**, **HEAD**, **OPTIONS** or **POST**.
+  Calls do not send cookies or sign-in credentials. They stay on the same site
+  as the start URL. A start on shared hosting, such as a `vercel.app` or
+  `github.io` address, covers only that host, not every other app on the
+  suffix.
+- Call MCP servers connected on the project or the actor. Each call is
+  recorded as worked or failed.
+- Report a **gap** when something gets in its way. A gap has an area (**API**,
+  **Docs**, **MCP server**, **Auth**, **Page markup** or **Discovery**), a
+  severity (**High**, **Medium** or **Low**) and a short summary.
+
+<Callout variant="note" title="Runs on a Mac">
+  A run on one of your devices still reports gaps and MCP tool calls, and it
+  still checks page markup. It does not look up agent files or call the API.
+  Interviews, live sessions and chat do not use these tools either: there the
+  actor follows its instructions in the browser.
+</Callout>
+
+## Read what it found
+
+The checklist run report includes **Agent evidence** when the actor is an
+agent user. It leads with counts, then:
+
+- **Gaps**, the findings, highest severity marked on each row.
+- **Agent files**, each one **Found** or **Missing**, with the HTTP status or
+  **No answer**.
+- **API calls**, method, path, status and duration. The report keeps the first
+  calls when there are more than it shows.
+- **MCP tool calls**, each **Worked** or **Failed**.
+- **Page markup**: unnamed controls, images without alt text, and a missing
+  main landmark, per page the run visited.
+
+The project's **Agent users** page lists the workspace's agent actors, then
+**Recent runs**: this project's checklist runs by them, newest first, with the
+gap counts. Open a run for the full section.
+
+Agent evidence is on the signed-in report. **Get share link** shares the
+checks and screenshots, not this section.
+
+## Next steps
+
+- **[Build an actor that behaves like your audience](/tutorials/first-actor)**
+  for instructions, personality and knowledge. Those still apply.
+- **[Review runs and act on them](/tutorials/reviewing-runs)** to turn a gap
+  into an issue.

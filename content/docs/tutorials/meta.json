@@ -3,6 +3,7 @@
   "icon": "GraduationCap",
   "pages": [
     "...first-actor",
+    "...agent-users",
     "...effective-checklists",
     "...running-an-interview",
     "...building-workflows",

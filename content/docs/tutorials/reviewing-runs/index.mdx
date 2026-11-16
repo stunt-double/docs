@@ -33,6 +33,16 @@ checks that need attention. It is organized into tabs:
 - **Knowledge**: which knowledge entries the actor drew on, useful for
   checking whether it relied on something out of date.
 
+A run that cannot start yet shows as **Queued**. When earlier runs by the same
+actor are still going, the report says how many it is waiting behind, and it
+starts once that actor is free.
+
+An agent user's report also has **Agent evidence**: the gaps it reported, the
+agent files the site serves, the API and MCP calls it made, and the page
+markup it had to read. That section is on the signed-in report. A public share
+link shows the checks and screenshots. See **[Check your product as an agent
+user](/tutorials/agent-users)**.
+
 <Screenshot
   name="checklist-run"
   alt="A checklist run report on the Results tab: checks passed shown as 3 of 4, the failed check with its evidence and screenshot, then the passed checks."
@@ -105,14 +115,15 @@ sends it to a list of addresses.
 ## Triage what runs find in Issues
 
 You should not have to open every report to find out what is broken. A
-project's **Issues** page collects it for you. Its **Detected** tab lists
-checks that failed on the latest run, design review notes nobody resolved, and
-feedback comments nobody has triaged, each linked to its evidence. **Create
-issue** turns one into an issue you can assign, prioritize and move through
-open, in progress, resolved or dismissed, and **Needs attention** shows the
-open ones, highest severity first.
+project's **Issues** page collects it for you. **Open** leads with **To
+triage**: failed checks on the latest run, design review notes nobody
+resolved, comments nobody has triaged, and findings from co-create, each
+linked to its evidence. **Create issue** turns one into an issue you can
+assign and move through open, in progress, resolved or dismissed. Open issues
+then sit in groups by severity, high first, with **Resolve** on every row.
+**Closed** holds what you resolved or dismissed, and **Reopen** puts one back.
 
-Work through Detected on a regular cadence rather than only after something
+Work through To triage on a regular cadence rather than only after something
 breaks. A failure that keeps coming back is a sign the check, or the product,
 needs a closer look.
 

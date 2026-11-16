@@ -1,7 +1,7 @@
 ---
 title: "Concepts"
 icon: "compass"
-description: "Short definitions of Stunt Double's building blocks (workspaces, actors, checklists, interviews, automations, issues) and how they relate."
+description: "Short definitions of Stunt Double's building blocks (workspaces, actors, agent users, checklists, interviews, automations, issues) and how they relate."
 ---
 
 # Core concepts
@@ -12,21 +12,22 @@ the link at the end of each section.
 
 <ConceptMap />
 
-| Term         | In one line                                                                          |
-| ------------ | ------------------------------------------------------------------------------------ |
-| Workspace    | Your team: members, billing and every project                                        |
-| Project      | One product or surface, and everything that tests it                                 |
-| Actor        | An AI user with instructions and knowledge that drives a real browser                |
-| Checklist    | Plain-language checks an actor verifies, each with evidence                          |
-| Interview    | A structured study run with persona participants, ending in a report                 |
-| Live session | An actor using your product in real time while you watch and steer it (early access) |
-| Automation   | A graph of steps that runs checklists on a schedule or an event                      |
-| Comment      | A pin a real visitor drops on your page through the feedback widget                  |
-| Issue        | A problem a run, review or comment found, tracked until it is fixed                  |
-| Goal         | What a project is trying to achieve, with the evidence linked to it                  |
-| Idea         | A recommendation your actors write after exploring the product together              |
-| Topology     | A map of your product's screens and the paths between them                           |
-| Device       | A Mac in your workspace that runs work against sites inside your network             |
+| Term         | In one line                                                                           |
+| ------------ | ------------------------------------------------------------------------------------- |
+| Workspace    | Your team: members, billing and every project                                         |
+| Project      | One product or surface, and everything that tests it                                  |
+| Actor        | A person in the browser, or an agent user that also calls your API and MCP servers    |
+| Agent user   | An actor that reads your agent files, calls your API and reports where an agent fails |
+| Checklist    | Plain-language checks an actor verifies, each with evidence                           |
+| Interview    | A structured study run with persona participants, ending in a report                  |
+| Live session | An actor using your product in real time while you watch and steer it (early access)  |
+| Automation   | A graph of steps that runs checklists on a schedule or an event                       |
+| Comment      | A pin a real visitor drops on your page through the feedback widget                   |
+| Issue        | A problem a run, review or comment found, tracked until it is fixed                   |
+| Goal         | What a project is trying to achieve, with the evidence linked to it                   |
+| Co-create    | A session where actors explore the product and write ideas and recommendations        |
+| Topology     | A map of your product's screens and the paths between them                            |
+| Device       | A Mac in your workspace that runs work against sites inside your network              |
 
 ## Workspaces and projects
 
@@ -36,10 +37,38 @@ actors, checklists, interviews and runs for one product or surface, so a team
 with several products keeps them apart. A project's overview leads with its
 latest run, anything running now and what changed since your last visit.
 
+The sidebar under a project groups the rest of the work into **Synthetic
+research** (interviews and **Co-create**), **Workflows** (checklists,
+automations and topology) and **Agentic users** (the Index report, agent users
+and payments, which is in early access). **Overview**, **Goals**, **Issues**, **Comments** and
+**Resources** sit above those groups, because a goal, an issue or a comment can
+come from any of them. A website or web app project always has an **Index
+report**. When none exists yet, **Generate Index report** starts the first one.
+A Figma project, or one with no public website address, says why it has none.
+
+**Checklists**, **Interviews**, **Automations** and **Topology** share one
+list. Each page shows a count under the title, then a search box, a status
+filter and a sort. **Cards** and **List** switch the layout, and the page
+remembers that choice in the browser. When a search or filter hides every
+item, **Clear filters** brings the full list back.
+
 ## Actors
 
 An **actor** is an AI user you create, named by the role it stands in for
-("Busy shop owner"), never as a person. Three things define it:
+("Busy shop owner"), never as a person. On **Details**, under **Person or
+agent**, you choose the kind:
+
+- **Person**: uses your product in a browser, the way a customer would.
+- **Agent user**: an AI agent acting for someone. It reads the agent files
+  your site serves, calls your API and MCP servers, and reports what got in
+  its way. See **[Check your product as an agent
+  user](/tutorials/agent-users)**.
+
+The kind is what a checklist run follows. You can change it later on the
+actor's **Profile** tab. Instructions describe how the actor behaves. They do
+not switch the kind on their own.
+
+Three more things define it:
 
 - **Instructions**: who it is and how it behaves, written to the actor.
 - **Personality**: how skeptical, how technically literate and how quickly
@@ -103,20 +132,25 @@ the page and device details, and only domains you approve can send them. See
 **[Collect stakeholder feedback on a prototype](/tutorials/feedback-widget)**
 and the **[feedback widget reference](/integrations/feedback-widget)**.
 
-## Issues, goals and ideas [#insights]
+## Issues, goals and co-create [#insights]
 
-**Issues** are the problems a project needs to fix. Failed checks, open design
-review notes and new comments show up on the project's **Issues** page on
-their own, each linked to its evidence, and become tracked issues in a click.
-See **[Review runs and act on them](/tutorials/reviewing-runs)**.
+**Issues** are the problems a project needs to fix. The page has **Open** and
+**Closed** tabs. On Open, **To triage** lists failed checks from the latest
+run, design review notes nobody resolved, comments nobody has triaged, and
+findings from co-create. Each one links to its evidence, and **Create issue**
+turns it into an issue. Open issues then sit in groups by severity, high
+first, with **Resolve** on every row. **New issue** adds one you write
+yourself. Closed holds issues you resolved or dismissed, and **Reopen** puts
+one back. See **[Review runs and act on them](/tutorials/reviewing-runs)**.
 
 **Goals** say what a project is trying to achieve, such as "New visitors finish
 sign-up without help". Link feedback and ideas to the goal they support, so the
 evidence for each goal sits in one place.
 
-**Ideas** come from a co-create session: say what you want to learn and pick
-the actors, and each explores the product before they turn what they found into
-ideas and recommendations. Problems they find become issues.
+**Co-create** is a session: say what you want to learn and pick the actors,
+and each explores the product before they turn what they found into ideas and
+recommendations. Problems they find become issues. The sidebar entry is
+**Co-create**.
 
 ## Topology
 
@@ -124,6 +158,14 @@ A **topology** is a map of your product: its screens, the paths between them
 and what changed since the last version. An actor crawls the site to draw it,
 and pages that checklist runs and interview participants visit are added as
 you test. Topology is in preview.
+
+**Runs on** chooses where those crawls happen: the **Stunt Double cloud**,
+**Any device in this workspace**, or one named Mac. Set it when you create the
+topology or in its settings. The crawl follows that choice, including a
+signed-out crawl, even when the actor you crawl as is set to run somewhere
+else. An internal project still borrows an online device when Runs on is the
+cloud. When devices are not on for the workspace, crawls stay on the cloud
+and Runs on is not shown.
 
 ## Devices
 

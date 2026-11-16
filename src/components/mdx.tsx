@@ -399,7 +399,7 @@ const CONCEPT_TIERS: { label: string; items: ConceptItem[] }[] = [
       {
         icon: 'actor',
         name: 'Actor',
-        does: 'An AI user driving a real browser',
+        does: 'A person in the browser, or an agent user',
         href: '/concepts#actors',
       },
     ],
@@ -438,8 +438,8 @@ const CONCEPT_TIERS: { label: string; items: ConceptItem[] }[] = [
       },
       {
         icon: 'insight',
-        name: 'Insights',
-        does: 'What runs roll up into',
+        name: 'Co-create',
+        does: 'Ideas from actors exploring the product',
         href: '/concepts#insights',
       },
     ],
