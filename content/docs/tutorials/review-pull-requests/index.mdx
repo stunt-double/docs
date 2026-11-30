@@ -1,0 +1,265 @@
+---
+title: "Review pull requests"
+icon: "github"
+description: "A panel of perspectives reviews every pull request, tries user-facing changes on the preview, and can block the merge with a GitHub check."
+---
+
+# Review pull requests
+
+Connect a project's GitHub repository and Stunt Double reviews each pull
+request from the perspectives you pick. The reviews land as one comment,
+edited in place on every push. When the change touches pages people use and a
+preview deployment exists, actors run the checklists that cover those pages
+against it. The same verdict can land on the commit as a GitHub check a
+branch protection rule can require.
+
+<Callout variant="who">
+  Workspace owners and admins whose product deploys previews from GitHub or Vercel.
+</Callout>
+
+## Before you start
+
+- [GitHub](/integrations/github) is connected, the repository is under
+  **Watched repositories**, and the project uses that repository.
+- You are a workspace owner or admin. Turning the panel on, or changing it,
+  takes that role. A member who creates a project can still pick the
+  repository. The code step then says a workspace admin can turn on pull
+  request reviews in the project's settings.
+- Browser checks need a preview of the commit. A website address on the
+  project is what a written checklist is stored against. A Figma-only project
+  has no code step in the new-project wizard: link the repository later from
+  project settings.
+
+## Turn it on
+
+<Steps>
+<Step>
+
+### Connect the repository
+
+On a new website project, **Connect your code** comes after the address. Pick
+a repository the GitHub App can see. **Skip for now** leaves this for later,
+and your other answers stay.
+
+On an existing project, open **Settings**, then **Integrations**, and link the
+GitHub repository. **Pull request reviews** is on the same page. With no
+repository linked, the card says **No repository linked** and points at the
+picker above it.
+
+</Step>
+<Step>
+
+### Choose the perspectives
+
+**Review pull requests with actors** is on once a repository is picked in the
+wizard. Each pull request gets one comment, with a review from each
+perspective, updated on every push.
+
+The panel starts with **New customer**, **Support team** and **CPO**. Add or
+remove perspectives, up to eight. One model call runs per reviewer on each
+push, so a smaller panel costs less. An empty panel is refused: pick at least
+one perspective, or turn reviews off.
+
+| Perspective      | What the picker says                            |
+| ---------------- | ----------------------------------------------- |
+| New customer     | Someone meeting this for the first time         |
+| Power user       | A daily user who knows every shortcut           |
+| Accessibility    | Screen reader, keyboard and low vision users    |
+| Support team     | The people who answer the tickets               |
+| Operations       | Internal admins and back office                 |
+| Locale           | A native speaker of another language            |
+| CPO              | Product strategy and coherence                  |
+| CEO              | Business impact and risk                        |
+| Business analyst | Requirements, rules and edge cases              |
+
+A locale reviewer is one per language. The picker offers `de-DE`, `fr-FR`,
+`es-ES`, `pt-BR`, `ja-JP`, `zh-CN`, `ko-KR`, `ar-SA` and `hi-IN` first. Any
+other BCP 47 tag works, such as `en-GB`.
+
+Where the plan still has actor slots, setup can voice a perspective with an
+actor. A reviewer with no actor still reviews, from the perspective alone, so
+a full plan does not stop the panel. In the flow editor that choice is
+**Perspective only**. An actor over the plan's actor limit, or an archived
+actor, reviews through the perspective alone.
+
+</Step>
+<Step>
+
+### Limit a monorepo
+
+**Paths** (the field's example is `apps/web`) limits reviews to pull requests
+that change something under those paths. A plain path matches itself and
+everything below it. `*` and `**` are globs. Leave the list empty to review
+every pull request. A pull request outside the paths is skipped, and no model
+is called. The list holds at most 20 paths.
+
+</Step>
+</Steps>
+
+The card saves as you change it, then links to the automation with **Open the
+automation**. That automation is named **Pull request reviews**.
+
+## What lands on the pull request
+
+The comment is headed **Review panel** and is edited in place on every push.
+Two panels on one repository, each with its own paths, keep a comment each.
+
+Each reviewer returns **Ship**, **Ship with changes** or **Hold**, with a
+headline and findings. The comment leads with the most cautious of those
+verdicts.
+
+The comment is public on the pull request. Reviewers receive the perspective
+and the actor's expertise and process knowledge. Account details and sign-in
+knowledge stay out of the review.
+
+## What gets a full review
+
+**Triage first** is on for a panel created from the card. It reads the changed
+files before any reviewer runs.
+
+| What changed                                      | What happens                                                                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Only tests, config or docs                        | **No review needed**. No model call. Reviews already on the comment, from an earlier commit, stay.                                    |
+| Only copy (wording, locale files, content)        | Reviewers judge tone, clarity, consistency and locale fit, from those patches.                                                        |
+| Pages, UI or routes, and a preview exists         | A full review, then a live check on the preview.                                                                                      |
+| Server, data or route code, and no preview        | The comment says the change **Needs an environment**, and how to connect a preview.                                                   |
+| A mixed or unusually large change                 | One short model call can add a live check, a copy review or a route the rules missed. It cannot turn a real review into a skip.       |
+
+A call that fails, times out or is refused by the workspace's run allowance
+leaves the rule-based decision as it was. The review still posts.
+
+When GitHub's file list is too large to tell whether the pull request is in
+scope, the panel skips it and the comment says it could not be scoped.
+
+## Try changes in a browser
+
+**Try changes in a browser** is on by default. The usual order:
+
+1. The pull request opens before its preview exists. The panel reviews the
+   diff. With no preview, the browser check waits.
+2. The preview deployment succeeds. Reviewers are not called again for that
+   same commit. Checklists run against the preview.
+
+Up to three of the project's checklists run: the ones that cover the changed
+routes. A checklist matches when its address is that route or a parent
+(`/settings` covers `/settings/billing`). A variable segment stands for one
+segment. The home page matches only `/`. A route written in the checklist's
+name or instructions is a weaker match. The browser check runs only against a
+preview of that commit.
+
+A changed page no checklist covers gets one written from the change, up to
+two pages per commit. It is saved on the project as **Pull request checks:
+/the/route**, and later pull requests that touch that route reuse it. The run
+detail marks it **Written from the change**.
+
+A written checklist is look-only. The actor may look, scroll and open menus
+or tabs. It does not submit forms, buy, send messages, change settings or
+delete anything, and the run has none of the actor's knowledge, inbox, phone,
+payments or sign-in. Rename the checklist when you want it to run as one of
+yours, with that reach. The checks are short statements about what a visitor
+sees. Edit them freely after that.
+
+Further limits:
+
+- The preview has to be `https` on a public hostname. Localhost, an IP
+  address and a private name (`.local`, `.internal` and the like) are refused.
+- A production deployment is not a preview.
+- An actor pinned to a device, or set to a worker pool, is left out of these
+  runs. The same checklist still runs from the dashboard. The preview opens
+  from Stunt Double's cloud browsers.
+- An actor over the plan's actor limit is left out of the live run.
+- Once the automation's steps have been changed in the flow editor, the
+  settings switch is disabled and the card says to change the browser check
+  there. In the editor, the checklist mode is **Checklists that match the
+  change**, and **Write checklists for uncovered pages** is the checkbox
+  (on unless you turn it off).
+
+## Block a merge on the verdict
+
+**Report as a GitHub check** is on by default. The verdict is a check on the
+head commit. Its summary links to the comment and to the run in Stunt Double.
+
+A check is posted only for a pull request into the repository's default
+branch. A pull request into another branch still gets the comment, so a pass
+there cannot satisfy the default branch's required check for the same commit.
+
+The check takes the strongest result. A failure beats action required, which
+beats neutral, which beats a pass.
+
+| Outcome                                                                 | Check                                                                                          |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Nothing to review, or the pull request is outside the panel's paths    | Passes                                                                                         |
+| **Ship**, or every live checklist that ran passed                      | Passes                                                                                         |
+| **Ship with changes**                                                   | Neutral. This stays neutral even when the live checklists pass.                                |
+| A user-facing change with no preview, or no matching checklist ran     | Neutral                                                                                        |
+| **Hold**, or any live checklist failed                                  | Fails                                                                                          |
+| No reviewer finished, the change was too large to scope, a live check errored, or the run did not finish | Action required                                                               |
+
+GitHub counts a neutral required check as a pass, so **Ship with changes**
+leaves the pull request mergeable. **Hold**, a failed live checklist and an
+action-required result block it.
+
+After the first review, add the check to a branch protection rule or ruleset
+on the default branch: require status checks to pass, and pick the check
+GitHub has now seen. Its name is `Stunt Double: Pull request reviews` followed
+by the automation's id in parentheses, so two panels on one repository never
+share a check. Copy the name from the commit.
+
+The Stunt Double GitHub App needs **Checks: read and write** on the
+installation. Until an organization owner accepts that permission, the
+settings card says the last run could not post the check. The review comment
+still posts. Preview URLs that come from GitHub Deployments also need
+**Deployments: read** and the **Deployment status** event on the app. A
+project linked to [Vercel](/integrations/vercel) uses that project's preview
+deployments for the same commit.
+
+## If you build the automation yourself
+
+The card writes an ordinary automation. **Open the automation** shows it in
+the flow editor. An **Actor PR Review** step has the same switches: **Triage
+first** and **Report as a GitHub check**. A new step defaults to **A panel of
+perspectives**. **One actor** is the older form, and it still runs.
+
+A condition can branch on **PR triage → Needs a live check**. That is how the
+card wires the browser check.
+
+Once the graph is your own (a notification added, or the condition changed),
+saving the card updates the reviewers and the paths and leaves the steps as
+the editor left them. The browser switch on the card stays disabled.
+
+**[Automate multi-step workflows](/tutorials/building-workflows)** covers the
+editor. The **[codebases guide](/guides/codebases)** covers asking a coding
+agent to verify a preview itself.
+
+## Troubleshooting
+
+**No comment on a pull request.** The repository is under **Watched
+repositories**, the automation is on, and the pull request changes a file
+under **Paths** when paths are set. A tests-only push adds a triage line and
+does not call reviewers.
+
+**The comment never names a preview.** Connect Vercel for that project, or
+grant the GitHub App **Deployments: read** and **Deployment status**. A
+refused lookup is treated as no preview, and the review still posts.
+
+**The check stays in progress.** A run that dies outright leaves the check in
+progress until the next push. A failed step completes it as action required,
+with the summary **Did not finish**.
+
+**Browser checks did not run.** They run for a user-facing change, once a
+preview of that commit exists. Device-pinned actors and actors over the plan
+cap are skipped. The run opens the preview, and only the preview.
+
+**A written checklist did not sign in.** It was written from a pull request,
+so the run has no accounts or credentials. Rename it to adopt it as your own
+checklist.
+
+**"Only workspace admins can change automations."** The panel is an
+automation. An owner or admin has to save it.
+
+## Next steps
+
+- **[GitHub](/integrations/github)** for the app install and watched
+  repositories
+- **[Code changes](/guides/codebases)** for the same loop driven from a coding
+  agent

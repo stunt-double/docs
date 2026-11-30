@@ -16,8 +16,10 @@ For the full loop of preview deploys, checklists and PR reports, read the
 
 ## What it does
 
-- **Actor PR reviews.** Assign actors to review pull requests and post
-  suggestions from their knowledge and instructions.
+- **Pull request reviews.** A panel of perspectives reviews each pull request
+  in one comment, tries user-facing changes on the preview, and can report
+  the verdict as a check. See
+  **[Review pull requests](/tutorials/review-pull-requests)**.
 - **Workflow triggers.** Pull request, review, push, issue, check suite and
   release events start automations automatically.
 - **PR comments.** Workflow results and checklist summaries post directly on
@@ -95,10 +97,12 @@ Choose **GitHub** as the trigger when you create an automation. The
 only arrive from repositories under **Watched repositories**.
 
 Two steps report back to GitHub: **GitHub Comment** posts on the pull request,
-and **Actor PR Review** has an actor review it. Both find the pull request
-from a GitHub trigger, or from a [Vercel](/integrations/vercel) deployment
-built from one. [Automate multi-step workflows](/tutorials/building-workflows)
-builds one end to end.
+and **Actor PR Review** has an actor, or a panel of perspectives, review it.
+Both find the pull request from a GitHub trigger, or from a
+[Vercel](/integrations/vercel) deployment built from one.
+[Review pull requests](/tutorials/review-pull-requests) is the panel a project
+sets up for you. [Automate multi-step workflows](/tutorials/building-workflows)
+builds a different shape in the editor.
 
 ## What Stunt Double can access
 
