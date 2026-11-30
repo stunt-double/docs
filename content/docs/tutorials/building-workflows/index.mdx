@@ -12,6 +12,13 @@ it, and each step hands its result to the next. In this tutorial you build a
 common one for a product team: when a pull request changes, run a checklist
 against it, and report the outcome.
 
+<Callout variant="note" title="A panel is already built for you">
+  Connecting a repository on a project turns on
+  **[pull request reviews](/tutorials/review-pull-requests)**: several
+  perspectives, one comment, a browser check on the preview, and a GitHub
+  check. Build the automation on this page when you want a different shape.
+</Callout>
+
 <Screenshot
   name="automation-builder"
   alt="The automation flow editor: a GitHub pull request trigger runs a checklist, then a condition sends failures to a GitHub comment and passes to a notification."
@@ -104,7 +111,7 @@ checklist and reports its outcome, without anyone starting it.
 | **Notification**    | Sends an email or Slack message to workspace members                        |
 | **Delay**           | Waits before continuing, to give an async process time to finish            |
 | **GitHub Comment**  | Posts a comment on the triggering pull request                              |
-| **Actor PR Review** | Has an actor review a pull request and report its findings                  |
+| **Actor PR Review** | Reviews a pull request. **Triage first** skips tests, config and docs. **Report as a GitHub check** puts the verdict on the commit. A panel of perspectives is the default. |
 
 ## Other triggers
 
