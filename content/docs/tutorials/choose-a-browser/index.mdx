@@ -1,0 +1,155 @@
+---
+title: "Choose a cloud browser"
+icon: "monitor"
+description: "Pick Automatic, Fast browser or Live browser for an actor, and override it on a checklist or an interview."
+---
+
+# Choose a cloud browser
+
+A run in the Stunt Double cloud opens in one of two browsers. **Automatic**
+picks for you. **Fast browser** keeps unattended runs quick, with no live
+view. **Live browser** keeps a live view and a recording on every cloud run.
+A checklist or an interview can override the actor, so one persona can run
+both ways.
+
+<Callout variant="who">
+  Anyone running checklists or interviews who needs a live view, a recording, or a faster
+  unattended run.
+</Callout>
+
+This page is the cloud choice. A site only your network can reach still needs
+a [device](/tutorials/self-hosted-worker): an internal project borrows an
+online Mac even when the actor is set to the cloud browser.
+
+## Where to set it
+
+<Steps>
+<Step>
+
+### On the actor
+
+Open the actor and choose **Browser**. **Cloud browser** is for public sites,
+with saved sign-ins and a location. **Device** is a Mac running the app:
+VPNs, internal tools and localhost. With no Mac paired yet, runs stay on the
+cloud browser until you [set one up](/integrations/self-hosted-workers).
+
+Under **Cloud browser**, pick the browser. The card says a checklist can
+choose its own. The default is **Automatic**.
+
+</Step>
+<Step>
+
+### On a checklist
+
+Open the checklist's **Instructions** tab.
+
+**Runs on** says where the browser opens. **The actor's setting** follows the
+actor (the cloud, any device, or one Mac). **Stunt Double cloud**, **Any
+device in this workspace** and a named Mac override that. A workspace with no
+devices only offers the cloud.
+
+**Cloud browser** appears when the run is in the cloud. **The actor's
+setting** shows the actor's current choice in parentheses, such as
+**Automatic**. Picking **Automatic**, **Fast browser** or **Live browser**
+here wins for this checklist only, and leaves **Runs on** alone.
+
+</Step>
+<Step>
+
+### On an interview
+
+Open the interview's **Setup** tab, then **Settings**, and find **Cloud
+browser**. **Each actor's setting** is the default: each participant uses the
+browser on its actor's **Browser** tab, and a generated participant uses
+**Automatic**. Pick one browser to apply it to every participant.
+
+The control is disabled while a round is running. A change that still gets
+through is refused, and the page says "Failed to update the cloud browser".
+A Figma interview shows frames rather than a site, so it has no **Cloud
+browser** setting.
+
+</Step>
+</Steps>
+
+Insights and topology crawls read the actor's cloud browser. A topology's own
+**Runs on** still decides cloud or device. See the topology's settings for
+that.
+
+## The three choices
+
+The hints under the menu are the rule. **Automatic** is the default behavior.
+
+| Choice           | What it does                                                                                                                                          |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Automatic**    | The fast browser for automated runs. The live browser when a run records, uses saved sign-ins or a location, or you might watch it.                   |
+| **Fast browser** | The fast browser whenever it can, including runs you start, which then have no live view. Saved sign-ins, a location and recordings still use the live browser. |
+| **Live browser** | Every cloud run, so a live view and a recording are always available.                                                                                 |
+
+One model call does the work either way. The difference is what you can watch
+and what the run can keep.
+
+## What you can watch
+
+A run on the fast browser has no live view. The run page says: "Automated
+runs browse without a live view. Each step and its screenshot appear in the
+report as the run goes."
+
+**Fast browser** applies that to runs you start as well. Those runs also
+cannot hand you the browser when a step needs an answer from a person.
+**Automatic** keeps the live browser for a run you start, because you might
+watch it. **Live browser** keeps it for every cloud run.
+
+A session video needs the live browser. Turning recording on, or giving the
+actor a saved sign-in or a location, sends that run to the live browser even
+when **Fast browser** is selected. Step screenshots are kept either way.
+
+## Constraints
+
+- **Internal and private addresses** do not open in the cloud browser. An
+  internal project uses any online device. With none online, the run stops:
+  "This site is only reachable inside your network, and no device in this
+  workspace is online. Open the Stunt Double app on a Mac in that network and
+  turn on This Device." Private URLs need the Startup plan or above. The
+  [firewall tutorial](/tutorials/self-hosted-worker) is the setup.
+- **Pull request preview checks** skip a checklist whose actor, or whose own
+  **Runs on**, is a device. The same checklist still runs from the dashboard.
+  [Review pull requests](/tutorials/review-pull-requests) covers the rest of
+  that gate.
+- **A checklist override wins for that field only.** **Runs on** set to a Mac
+  does not change the actor. **Cloud browser** set on the checklist does not
+  change **Runs on**.
+- **An interview round is one browser.** Change **Cloud browser** before the
+  round starts, or after it finishes.
+
+## Troubleshooting
+
+**I started a run and there is no live view.** The checklist or the actor is
+on **Fast browser**. Switch that control to **Automatic** or **Live
+browser**. **Automatic** uses the live browser for a run you start.
+
+**A run I expected to record has screenshots only.** Recording, a saved
+sign-in and a location are what send a **Fast browser** run to the live
+browser. Without one of those, the run stays on the fast browser and keeps
+step screenshots.
+
+**The checklist opened on a Mac.** **Runs on** is a device, or it follows an
+actor that is. Set **Runs on** to **Stunt Double cloud**, or to **The actor's
+setting** once the actor's **Browser** tab is **Cloud browser**.
+
+**The interview will not take a new browser.** The control stays disabled
+until the round finishes. A refused save says "Failed to update the cloud
+browser" and puts the previous choice back.
+
+**An internal project did not use the fast browser.** Cloud browsers do not
+open internal addresses. The project borrows an online device, whatever
+**Cloud browser** says. Pair a Mac and leave the app open.
+
+## Next steps
+
+- **[Test a product behind your firewall](/tutorials/self-hosted-worker)** when
+  the site is not on the public internet
+- **[Run a live session](/tutorials/live-sessions)** to watch and steer an
+  actor. That dialog's **Cloud browser** is where the session opens, not this
+  menu
+- **[Review pull requests](/tutorials/review-pull-requests)** for preview
+  checks, which stay on cloud browsers

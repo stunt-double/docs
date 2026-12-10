@@ -3,6 +3,7 @@
   "icon": "GraduationCap",
   "pages": [
     "...first-actor",
+    "...choose-a-browser",
     "...effective-checklists",
     "...running-an-interview",
     "...building-workflows",
