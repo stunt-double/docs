@@ -4,7 +4,7 @@ icon: "plug"
 description: "Set up a client from Integrations in your workspace, pick the right MCP endpoint, and see or revoke what a connection can do."
 ---
 
-Every client connects to the same server and signs in with OAuth the first time it needs your account. No API keys. This page covers what the Stunt Double app does for you and the endpoints on offer; the [client pages](/mcp/clients/claude-code) cover each client's own setup, sign-in and troubleshooting. This hosted server is where cloud runs happen; to run a checklist on your own machine with no account, see [Stunt Double Studio](/studio).
+Every interactive client connects to the same server and signs in with OAuth the first time it needs your account. A server that calls with nobody there to approve the consent screen uses a [workspace API key](/mcp/api-keys) instead. This page covers what the Stunt Double app does for you and the endpoints on offer; the [client pages](/mcp/clients/claude-code) cover each client's own setup, sign-in and troubleshooting. This hosted server is where cloud runs happen; to run a checklist on your own machine with no account, see [Stunt Double Studio](/studio).
 
 ## From Integrations in your workspace
 
@@ -23,8 +23,8 @@ The **Claude** card has a **Download .mcpb** button. Open the file and Claude De
 
 | Endpoint                                     | What it serves                                             | Sign-in |
 | -------------------------------------------- | ---------------------------------------------------------- | ------- |
-| `https://app.stuntdouble.io/api/mcp`         | Every tool, prompt and resource your scopes allow          | OAuth   |
-| `https://app.stuntdouble.io/api/mcp/dynamic` | The same server, with tools loaded on demand               | OAuth   |
+| `https://app.stuntdouble.io/api/mcp`         | Every tool, prompt and resource your scopes allow          | OAuth or API key |
+| `https://app.stuntdouble.io/api/mcp/dynamic` | The same server, with tools loaded on demand               | OAuth or API key |
 | `https://app.stuntdouble.io/api/mcp/index`   | Three read-only [Stunt Double Index](/index-ranking) tools | None    |
 
 **On demand.** If your client has no tool search of its own, or caps how many tools it can hold, use `/dynamic`. Its tool list carries `list_workspaces`, `list_projects` and `search` plus `find_tools` and `call_tool`, and the rest of the catalog loads only when a task needs it, so the whole catalog doesn't sit in the model's context on every turn.

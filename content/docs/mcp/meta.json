@@ -1,5 +1,5 @@
 {
   "title": "MCP server",
   "icon": "mcp",
-  "pages": ["connect", "clients", "enterprise-managed-auth", "tools", "skills", "rules", "agents"]
+  "pages": ["connect", "api-keys", "clients", "enterprise-managed-auth", "tools", "skills", "rules", "agents"]
 }

@@ -22,7 +22,12 @@ persona before merge, with results reported where engineers already look.
    server with skills and agents; Cursor has a
    [plugin](/mcp/clients/cursor) too. Any other MCP-capable agent takes the
    server URL, as **[Connect a client](/mcp/connect)** describes. You authorize
-   in the browser on first use; no API keys.
+   in the browser on first use.
+
+   A pipeline with nobody present uses a [workspace API key](/mcp/api-keys)
+   instead, and passes the preview address as `url` on `run_checklist`. The
+   key can read and start runs. It cannot create or edit a checklist, so
+   create that from a signed-in client first.
 
 2. **Connect [GitHub](/integrations/github)** for the repositories you work
    in, so agents can read PRs and post results, and automations can trigger on
