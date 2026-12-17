@@ -14,8 +14,8 @@ and plain-text files that describe the product to agents.
 
 | Surface                               | Endpoint                                                       | Sign-in   |
 | ------------------------------------- | -------------------------------------------------------------- | --------- |
-| Workspace MCP server                  | `https://app.stuntdouble.io/api/mcp`                           | OAuth 2.1 |
-| Workspace MCP server, tools on demand | `https://app.stuntdouble.io/api/mcp/dynamic`                   | OAuth 2.1 |
+| Workspace MCP server                  | `https://app.stuntdouble.io/api/mcp`                           | OAuth 2.1 or API key |
+| Workspace MCP server, tools on demand | `https://app.stuntdouble.io/api/mcp/dynamic`                   | OAuth 2.1 or API key |
 | Index MCP server                      | `https://app.stuntdouble.io/api/mcp/index`                     | None      |
 | Docs MCP server                       | `https://www.stuntdouble.io/api/docs-mcp`                      | None      |
 | These docs as Markdown                | `https://docs.stuntdouble.io/llms.txt` and any page with `.md` | None      |
@@ -23,9 +23,12 @@ and plain-text files that describe the product to agents.
 
 ## Your workspace: the MCP server
 
-The workspace server acts as the signed-in person, with OAuth 2.1 in place of
-API keys, and reaches only the workspaces they belong to. Runs are
-asynchronous: a client starts one and polls until it finishes.
+The workspace server acts as the signed-in person. An interactive client
+signs in with OAuth 2.1. A server that calls with nobody present (a deploy
+pipeline or CI job) uses a [workspace API key](/mcp/api-keys) instead: one
+workspace, and read and run only. Either credential reaches only the
+workspaces it is allowed to see. Runs are asynchronous: a client starts one
+and polls until it finishes.
 **[Connect](/mcp/connect#endpoints)** compares the full and on-demand
 endpoints, **[MCP server](/mcp)** covers scopes and what a connection can
 reach, and **[Tools](/mcp/tools)** lists every tool, prompt and resource. For a

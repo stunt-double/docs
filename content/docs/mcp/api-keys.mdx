@@ -1,0 +1,152 @@
+---
+title: "API keys"
+icon: "Key"
+description: "Call the workspace MCP server from a pipeline or other unattended service, and run a checklist against a preview URL."
+---
+
+A workspace API key lets a server call the Stunt Double MCP endpoint without a person signing in. Use one from a deploy pipeline, a CI job, or any other caller that cannot approve an OAuth consent screen.
+
+Interactive clients (Claude, Cursor, ChatGPT) still sign in with OAuth. See [Connect](/mcp/connect).
+
+## What a key can do
+
+- It belongs to one workspace and acts as the owner or admin who created it, in that workspace only. It cannot reach another workspace, even one that person also belongs to.
+- It holds `mcp:read` and `mcp:run`. It can read the workspace and start runs (checklists, workflows and interviews). It cannot create, edit or delete anything, which is `mcp:write`. Create the checklist from a signed-in client first, then let the key run it.
+- It does not expire. Revoke it in settings and the next request gets a `401`.
+- It stops working on its own when the person who created it is no longer an owner or admin, is banned, or the workspace is archived.
+- Runs it starts count against the workspace's plan and budget, the same as a run started in the app.
+
+## Create a key
+
+Only an owner or admin can see, create and revoke keys.
+
+1. Open **Settings**, then **Security**: `https://app.stuntdouble.io/w/{slug}/settings?tab=security`.
+2. Under **API keys**, choose **Create key**.
+3. Name it after the service that will use it (up to 100 characters) and confirm.
+4. Copy the key from **Copy your key**. This is the only time it is shown. Stunt Double stores a hash of the key, not the key, so a lost key cannot be displayed again. Create a new one.
+
+A key starts with `sdk_` and matches `^sdk_[A-Za-z0-9_-]{32,200}$`. The list shows the start of each key, when it was created, and when it was last used. Last used updates at most once a minute.
+
+## Call the endpoint
+
+Each call is one stateless `POST` to `https://app.stuntdouble.io/api/mcp`. Use that URL from a script. `/api/mcp/dynamic` hides most tools behind a lookup, which is the wrong shape for a caller that already knows the tool name. No `initialize` request is needed first. Send:
+
+- `authorization: Bearer sdk_...`
+- `content-type: application/json`
+- `accept: application/json, text/event-stream`
+
+The response is JSON, not a stream. Read `result.structuredContent`. Treat a top-level `error`, or `result.isError: true`, as a failure. The reason is in `result.content[0].text`.
+
+### Check a key
+
+`list_workspaces` returns the key's one workspace. A `401` with `invalid_token` means the key is unknown, revoked, or no longer valid.
+
+```sh
+curl -sS https://app.stuntdouble.io/api/mcp \
+  -H "authorization: Bearer $STUNT_DOUBLE_API_KEY" \
+  -H "content-type: application/json" \
+  -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_workspaces","arguments":{}}}'
+```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "structuredContent": {
+      "workspaces": [
+        {
+          "id": "<workspace uuid>",
+          "name": "Acme",
+          "slug": "acme",
+          "role": "admin",
+          "created_at": "<timestamp>"
+        }
+      ]
+    },
+    "content": [{ "type": "text", "text": "..." }]
+  }
+}
+```
+
+Find the checklist the same way, with `list_checklists`, before you run it. A key cannot create one.
+
+### Run a checklist against a preview
+
+`run_checklist` takes an optional `url`.
+
+- It must be an absolute `https://` or `http://` URL, at most 2048 characters, with no username or password.
+- It replaces the checklist's address and the project's address for this run only. It is never saved on the checklist.
+- A different origin or path starts its own run.
+- The same checklist, origin and path, called again within an hour, returns the run already started, including a run that has already finished. The query string is not part of that match, so a preview URL that differs only by a Vercel protection bypass secret does not open a second browser. Wait out the hour to start a fresh run against the same address.
+- When that secret is in the query string, the browser still opens the URL you sent. The address stored on the run, and `url` from `get_checklist_run`, has the secret removed.
+
+```sh
+curl -sS https://app.stuntdouble.io/api/mcp \
+  -H "authorization: Bearer $STUNT_DOUBLE_API_KEY" \
+  -H "content-type: application/json" \
+  -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"run_checklist","arguments":{"checklist_id":"<checklist uuid>","url":"https://pr-7.acme.dev"}}}'
+```
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "structuredContent": { "run_id": "<run uuid>" },
+    "content": [{ "type": "text", "text": "..." }]
+  }
+}
+```
+
+### Poll for the result
+
+Call `get_checklist_run` every 30 to 60 seconds until `status` is `completed` or `failed`.
+
+```sh
+curl -sS https://app.stuntdouble.io/api/mcp \
+  -H "authorization: Bearer $STUNT_DOUBLE_API_KEY" \
+  -H "content-type: application/json" \
+  -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_checklist_run","arguments":{"run_id":"<run uuid>"}}}'
+```
+
+`structuredContent` carries more than a merge check needs. These fields are the ones to gate on:
+
+| Field | Meaning |
+| --- | --- |
+| `status` | `pending` or `running` (keep polling), `completed` or `failed` (done) |
+| `outcome` | `passed`, `failed` or `inconclusive` once judged, otherwise `null` |
+| `passed_count`, `failed_count`, `error_count`, `total_count` | Per-check tallies |
+| `results[]` | One per check: `status`, `check_description`, `evidence` |
+| `url` | The address the run tested: the `url` passed to `run_checklist`, otherwise the checklist's target |
+| `run_url` | The run's page, `https://app.stuntdouble.io/w/{slug}/checklists/{checklistId}/runs/{runId}` |
+
+Only a run with `status` of `completed` and `outcome` of `passed` passed. `status: "failed"` means the run itself did not finish. `outcome: "failed"` means it finished and the checks did not pass.
+
+## Revoke a key
+
+On the same **API keys** list, choose **Revoke** and confirm. The next request with that key is refused. Give each service its own key, so revoking one does not stop the others.
+
+## Troubleshooting
+
+**The call returns 401 `invalid_token`.** The key is unknown, revoked, or the person who created it is no longer an owner or admin. A banned creator or an archived workspace fails the same way. Keys do not expire on a timer. Create a new one, or have an owner or admin create it.
+
+**A write tool fails.** A key never receives `mcp:write` tools. `tools/list` omits them, and calling `create_checklist`, `update_checklist` or any other write tool fails. Create and edit from a signed-in client.
+
+**A second preview did not start a new run.** The two addresses share an origin and path, and the first call was within the last hour. The query string does not count. Use a different path, or wait an hour.
+
+**`url` was rejected.** It must be an absolute `http` or `https` URL, 2048 characters or fewer, with no username or password. The error text is `url must be an absolute https:// or http:// URL` or `url must not carry a username or password.`
+
+## Security
+
+- Store the key as a secret. Stunt Double does not log it, and keeps only its hash.
+- A key cannot reach any other workspace its creator belongs to.
+
+## Next
+
+- [Connect](/mcp/connect): interactive clients, endpoints and scopes
+- [Tools](/mcp/tools): every tool, including the ones a key cannot call
+- [Code changes](/guides/codebases): checking a pull request preview

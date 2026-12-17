@@ -29,4 +29,6 @@ test('llms.txt leaves out the sidebar link sections after the docs', () => {
 test('agents.md says when to use the docs', () => {
   assert.match(AGENTS_MD, /## When to use these docs/);
   assert.ok(AGENTS_MD.includes('https://app.stuntdouble.io/api/mcp'));
+  assert.ok(AGENTS_MD.includes('https://docs.stuntdouble.io/mcp/api-keys.md'));
+  assert.ok(!AGENTS_MD.includes('there are no API keys'));
 });

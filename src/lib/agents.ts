@@ -35,7 +35,7 @@ export function llmsTxt(index: string): string {
 > ${SUMMARY}
 
 ${READING}
-- The MCP server is at \`${MCP_URL}\` (Streamable HTTP, OAuth 2.1). [Connect a client](${markdownUrl('/mcp/connect')}).
+- The MCP server is at \`${MCP_URL}\` (Streamable HTTP, OAuth 2.1, or a [workspace API key](${markdownUrl('/mcp/api-keys')}) for a caller with nobody present). [Connect a client](${markdownUrl('/mcp/connect')}).
 - Source: [${GITHUB_URL.replace('https://', '')}](${GITHUB_URL}).
 
 ## Docs
@@ -65,8 +65,8 @@ ${READING}
 
 ## Acting for a user
 
-- The MCP server is \`${MCP_URL}\`, Streamable HTTP. Point any MCP client at it; there are no API keys.
-- Access is OAuth 2.1 with three scopes: \`mcp:read\`, \`mcp:write\` and \`mcp:run\` (starts runs, which use the workspace allowance). A client that asks for none gets all three.
+- The MCP server is \`${MCP_URL}\`, Streamable HTTP. An interactive client signs in with OAuth 2.1. A server that calls with nobody present uses a [workspace API key](${markdownUrl('/mcp/api-keys')}), which can read and start runs but cannot create or edit.
+- OAuth has three scopes: \`mcp:read\`, \`mcp:write\` and \`mcp:run\` (starts runs, which use the workspace allowance). A client that asks for none gets all three. A workspace API key is fixed at \`mcp:read\` and \`mcp:run\`.
 - Start with \`list_workspaces\`, then \`list_projects\`, and reuse existing actors and checklists before creating new ones. Runs are asynchronous: poll the matching getter until the status is terminal.
 - Setup per client: ${markdownUrl('/mcp/connect')}. Every tool: ${markdownUrl('/mcp/tools')}. Scopes and limits: ${markdownUrl('/api')}.
 
