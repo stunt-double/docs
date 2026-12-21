@@ -1,0 +1,100 @@
+---
+title: "Backsaw"
+icon: "code"
+description: "Connect Backsaw, link a repository, send an issue with its evidence, and follow the task until the pull request merges."
+---
+
+# Backsaw
+
+Connect Backsaw and a project issue can leave Stunt Double as a Backsaw task.
+Backsaw implements the change and returns a reviewed GitHub pull request.
+Stunt Double keeps the finding, the evidence and the link back.
+
+## What it does
+
+- **Send to Backsaw.** From an issue, turn the finding into a Backsaw task in
+  the project's repository, with its evidence and a link back.
+- **Verified by the checklist.** An issue filed from a failed check sends
+  that checklist. Backsaw runs it on the pull request preview before it
+  merges.
+- **Status on the issue.** Open the issue to see the task state and, once
+  there is one, the pull request. A merged pull request resolves an issue
+  that is still open or in progress.
+
+## Before you start
+
+- **Role.** Any member can connect Backsaw. Turning it on for the workspace
+  takes an owner or admin.
+- **Plan.** Backsaw does not need a particular plan.
+- **Repository.** The project needs a linked Backsaw team and repository
+  before **Send to Backsaw** appears.
+
+## Set it up
+
+1. In [app.stuntdouble.io](https://app.stuntdouble.io), open **Integrations**
+   from the sidebar and click **Backsaw**.
+2. On **Your account**, click **Connect Backsaw** and approve Stunt Double in
+   Backsaw. The step changes to **Connected as**, labeled with the Backsaw
+   teams the connection can reach.
+3. On the step named after your workspace, an owner or admin turns the switch
+   on. It reads **On for this workspace.**
+4. On **Projects**, click **Choose for a project** and pick a project. Its
+   **Settings** open on the **Integrations** tab: choose the Backsaw team and
+   repository that issues from this project should go to.
+
+The grant is account wide: it reaches every Backsaw team where you are an
+owner or operator.
+
+## Send an issue
+
+Open the issue. When the project has a linked repository, the page shows
+**Request a fix in** that repository and **Send to Backsaw**. Sending records
+the task on the issue and moves the issue to in progress. Once it is sent,
+the page shows the task key instead of the send button.
+
+The task title is the issue title. The details open with a link back to the
+issue, the severity and where it was found, then the issue description. If
+the issue came from a failed check, the checklist is sent with it.
+
+## Follow the task
+
+The issue page reads the task when you open it. There is no background poll:
+the board catches up the next time someone opens the issue. States you may
+see:
+
+| State on the issue | Meaning |
+| --- | --- |
+| Queued, Starting, Working | Backsaw has the task |
+| Stalled, Needs attention | The task is waiting on a person |
+| PR open | A pull request is open |
+| Merged | The pull request merged |
+| Done | The task finished |
+| Failed, Canceled | The task stopped |
+
+**Merged** resolves an issue that is still open or in progress. **Failed**
+and **Canceled** leave the issue as it is, with the state shown. An issue
+someone already closed stays closed.
+
+## Disconnect
+
+- **Stop one workspace using Backsaw.** An owner or admin turns off the
+  workspace switch.
+- **Remove Backsaw from your account.** Click **Disconnect** on **Your
+  account**. The dialog lists every workspace that loses Backsaw. Confirm to
+  remove it.
+
+## Troubleshooting
+
+**Send to Backsaw is missing.** Link a Backsaw repository on the project's
+**Settings**, **Integrations** tab. The issue page otherwise offers **Link a
+Backsaw repository**.
+
+**The send fails with Connect Backsaw to this workspace first.** Connect
+Backsaw, then have an owner or admin turn it on for the workspace.
+
+**The task state says State unavailable.** The issue page could not read the
+task. Try again in a moment. The stored task link is still on the issue.
+
+**The issue did not resolve after the pull request opened.** Only a merged
+pull request resolves the issue. **PR open** means the change is still in
+review.

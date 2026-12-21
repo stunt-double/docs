@@ -1,7 +1,7 @@
 ---
 title: "API keys"
 icon: "Key"
-description: "Call the workspace MCP server from a pipeline or other unattended service, and run a checklist against a preview URL."
+description: "Call the workspace MCP server from a pipeline, run a checklist against a preview URL, and launch an interview against another address."
 ---
 
 A workspace API key lets a server call the Stunt Double MCP endpoint without a person signing in. Use one from a deploy pipeline, a CI job, or any other caller that cannot approve an OAuth consent screen.
@@ -125,6 +125,31 @@ curl -sS https://app.stuntdouble.io/api/mcp \
 | `run_url` | The run's page, `https://app.stuntdouble.io/w/{slug}/checklists/{checklistId}/runs/{runId}` |
 
 Only a run with `status` of `completed` and `outcome` of `passed` passed. `status: "failed"` means the run itself did not finish. `outcome: "failed"` means it finished and the checks did not pass.
+
+### Run an interview against another address
+
+`launch_interview` takes an optional `url` with the same rules as
+`run_checklist`: an absolute `https://` or `http://` URL, at most 2048
+characters, with no username or password. It runs this round against that
+address and does not change the interview's saved `target_url`.
+
+If a round is already running, the call returns that round and starts
+nothing new, even when you pass a different `url`. Wait until
+`get_interview` shows the round has finished, then launch again.
+
+A key can start the interview. It cannot create the interview, the guide or
+the participants: do that from a signed-in client first.
+
+```sh
+curl -sS https://app.stuntdouble.io/api/mcp \
+  -H "authorization: Bearer $STUNT_DOUBLE_API_KEY" \
+  -H "content-type: application/json" \
+  -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"launch_interview","arguments":{"interview_id":"<interview uuid>","url":"https://staging.acme.dev"}}}'
+```
+
+Poll `get_interview` every 30 to 60 seconds until `status` is `completed` or
+`failed`, then call `get_interview_report`.
 
 ## Revoke a key
 

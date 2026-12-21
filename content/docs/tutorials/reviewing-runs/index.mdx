@@ -44,6 +44,10 @@ when a result needs more context than the explanation gives you. A check that
 errored is **inconclusive**, not failed, and a check skipped by its run
 condition says nothing about your product either.
 
+When the actor is an **Agent**, the report also includes **Agent evidence**:
+gaps, agent files, API calls, MCP calls and page markup. See
+**[Test your product as an agent](/tutorials/agent-users)**.
+
 While a run is in progress, its report shows **Cancel run**. Cancelling a run
 on a [device](/integrations/self-hosted-workers) frees that device for the
 next run straight away.
@@ -116,11 +120,17 @@ Work through Detected on a regular cadence rather than only after something
 breaks. A failure that keeps coming back is a sign the check, or the product,
 needs a closer look.
 
+Open an issue to send it on. **Send to Linear** files it on the project's
+Linear team. **Send to Backsaw** asks Backsaw for a code change in the
+project's linked repository. See **[Linear](/integrations/linear)** and
+**[Backsaw](/integrations/backsaw)**.
+
 ## Send results where your team works
 
-Connect **[Slack](/integrations/slack)**, **[Linear](/integrations/linear)**
-and **[GitHub](/integrations/github)** so failed runs land where your team
-already works, instead of waiting to be checked.
+Connect **[Slack](/integrations/slack)**, **[Linear](/integrations/linear)**,
+**[Backsaw](/integrations/backsaw)** and **[GitHub](/integrations/github)** so
+failed runs land where your team already works, instead of waiting to be
+checked.
 
 ## Next steps
 
