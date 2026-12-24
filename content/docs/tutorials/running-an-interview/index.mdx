@@ -63,6 +63,12 @@ make product changes, select **Re-run interview** to run another round against
 the same guide and see how perception shifts, rather than starting from
 scratch each time.
 
+Over MCP, `launch_interview` can take a `url` for that round only, such as a
+staging release or a preview deploy. The interview's saved address does not
+change. If a round is already running, a second launch returns that round
+and does not start another or change the address. See
+**[API keys](/mcp/api-keys)** for calling this from a pipeline.
+
 The pages participants visit also feed the project's topology, so an interview
 fills in the map of your product the same way checklist runs do.
 

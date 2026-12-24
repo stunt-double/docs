@@ -16,7 +16,7 @@ the link at the end of each section.
 | ------------ | ------------------------------------------------------------------------------------ |
 | Workspace    | Your team: members, billing and every project                                        |
 | Project      | One product or surface, and everything that tests it                                 |
-| Actor        | An AI user with instructions and knowledge that drives a real browser                |
+| Actor        | An AI user or agent with instructions and knowledge that drives a real browser       |
 | Checklist    | Plain-language checks an actor verifies, each with evidence                          |
 | Interview    | A structured study run with persona participants, ending in a report                 |
 | Live session | An actor using your product in real time while you watch and steer it (early access) |
@@ -51,8 +51,13 @@ An **actor** is an AI user you create, named by the role it stands in for
 An actor drives a real browser and works through your product the way a
 person would: observe the page, act, observe the result, repeat. On the
 Startup plan and above it also gets an inbox of its own for sign-up and
-verification emails. See
-**[Build an actor that behaves like your audience](/tutorials/first-actor)**.
+verification emails.
+
+**Archetype** is **User** or **Agent**. A User stays in the browser. An
+Agent also reads the site's agent files, calls its API and MCP servers, and
+reports the gaps it hits. See
+**[Build an actor that behaves like your audience](/tutorials/first-actor)**
+and **[Test your product as an agent](/tutorials/agent-users)**.
 
 ## Checklists
 
@@ -112,7 +117,9 @@ and the **[feedback widget reference](/integrations/feedback-widget)**.
 **Issues** are the problems a project needs to fix. Failed checks, open design
 review notes and new comments show up on the project's **Issues** page on
 their own, each linked to its evidence, and become tracked issues in a click.
-See **[Review runs and act on them](/tutorials/reviewing-runs)**.
+From an issue you can send the finding to Linear, or to
+**[Backsaw](/integrations/backsaw)** for a code change that comes back as a
+pull request. See **[Review runs and act on them](/tutorials/reviewing-runs)**.
 
 **Goals** say what a project is trying to achieve, such as "New visitors finish
 sign-up without help". Link feedback and ideas to the goal they support, so the
