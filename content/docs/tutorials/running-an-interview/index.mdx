@@ -40,10 +40,12 @@ expected instead.
 
 Every participant is an AI persona standing in for a real user. On
 **Recruitment**, **Add actors** brings in actors you already have in the
-workspace, with their knowledge and history. **Generate audience** creates
-one to five personas to match an audience you describe. Mix the two in the
-same round: a panel of personas gives you a fast, repeatable read on a
-direction before you take it to real customers.
+workspace, with their knowledge and history. An actor above the plan's actor
+limit, after a downgrade, cannot join: archive another actor or upgrade
+first. **Generate audience** creates one to five personas to match an
+audience you describe. Mix the two in the same round: a panel of personas
+gives you a fast, repeatable read on a direction before you take it to real
+customers.
 
 ## Measure usability
 
@@ -58,10 +60,15 @@ has.
 ## Run a round
 
 When the guide and participant list are ready, select **Run interview**. Each
-round is a complete pass through the guide with every participant. As you
-make product changes, select **Re-run interview** to run another round against
-the same guide and see how perception shifts, rather than starting from
-scratch each time.
+round is a complete pass through the guide with every participant. While a
+round is running, the interview shows **Watch round N** instead of a second
+launch.
+
+As you make product changes, select **New round**. The dialog keeps the same
+guide and participants, and **Target URL** defaults to the project URL. Point
+it at the updated design to compare against earlier rounds. Launching from
+the dashboard with a new **Target URL** also saves that address on the
+interview.
 
 Over MCP, `launch_interview` can take a `url` for that round only, such as a
 staging release or a preview deploy. The interview's saved address does not
@@ -91,7 +98,7 @@ Every round produces a report with:
 
 <Screenshot
   name="interview-report"
-  alt="An interview round report on its Overview tab: counts of participants, findings, questions analysed and recommendations, a summary, and the participant list."
+  alt="An interview round report on its Overview tab: counts of participants, findings, questions analyzed and recommendations, a summary, and the participant list."
   caption="A round's Overview: the summary and counts first, then Findings, By question and Recommendations in order."
 />
 
